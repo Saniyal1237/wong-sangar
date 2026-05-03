@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kejutan Spesial!</title>
+    <!-- Menggunakan Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            text-align: center;
+            padding: 20px;
+            width: 100%;
+            max-width: 500px; /* Ukuran maksimal di layar besar */
+        }
+
+        /* Gaya Tombol Utama */
+        #btnSurprise {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            background-color: #ff4757;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 71, 87, 0.3);
+            transition: transform 0.3s ease, background 0.3s ease;
+        }
+
+        #btnSurprise:hover {
+            background-color: #ff6b81;
+            transform: scale(1.05);
+        }
+
+        /* Kontainer Kejutan (Sembunyi di awal) */
+        #surpriseContent {
+            display: none;
+            margin-top: 30px;
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            animation: fadeIn 1s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Gaya Foto */
+        .photo-frame {
+            width: 100%;
+            max-width: 300px;
+            height: auto;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border: 5px solid #fff;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .description {
+            color: #333;
+            line-height: 1.6;
+            font-size: 1rem;
+        }
+
+        /* Responsif untuk layar kecil (HP) */
+        @media (max-width: 480px) {
+            #btnSurprise {
+                width: 80%;
+                font-size: 1rem;
+            }
+            .description {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Tombol Pemicu -->
+        <button id="btnSurprise">Klik ken cantika anak e suroso ✨</button>
+
+        <!-- Area Kejutan -->
+        <div id="surpriseContent">
+            <!-- GANTI URL GAMBAR DI BAWAH INI -->
+            <img src="foto1.jpeg" alt="Foto Kejutan" class="photo-frame" id="surprisePhoto">
+            
+            <div class="description">
+                <h2 style="margin-bottom: 10px; color: #ff4757;">Surprise! 🌸</h2>
+            <p>Dontok en onok gengster re arek lumpur lapindo ati ati lek lewat daerah kunu!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pustaka Canvas Confetti untuk partikel -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        const btn = document.getElementById('btnSurprise');
+        const content = document.getElementById('surpriseContent');
+
+        btn.addEventListener('click', () => {
+            // Sembunyikan tombol setelah diklik
+            btn.style.display = 'none';
+            
+            // Tampilkan konten kejutan
+            content.style.display = 'block';
+
+            // Jalankan partikel bunga (confetti)
+            const duration = 5 * 1000;
+            const end = Date.now() + duration;
+
+            (function frame() {
+                // Konfigurasi warna bunga-bungaan (pink, merah muda, putih)
+                confetti({
+                    particleCount: 2,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: ['#ff69b4', '#ffc0cb', '#ffffff']
+                });
+                confetti({
+                    particleCount: 2,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: ['#ff69b4', '#ffc0cb', '#ffffff']
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        });
+    </script>
+
+</body>
+</html>
